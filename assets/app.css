@@ -252,7 +252,7 @@ select:focus{outline:2px solid #c7d2fe;border-color:var(--pri)}
   body{font-size:15px;-webkit-tap-highlight-color:transparent}
   .app{display:block}
   /* Barre du haut */
-  .topbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;color:#fff;
+  .topbar{display:flex;align-items:center;gap:10px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;color:#fff;position:sticky;top:0;z-index:30;box-shadow:0 4px 16px rgba(15,23,42,.18);
     background:linear-gradient(135deg,var(--side1),#312e81)}
   .topbar .logo{width:36px;height:36px;border-radius:11px;font-size:12px}
   .topbar .tt{flex:1;line-height:1.15}.topbar b{font:700 1.02rem var(--disp);display:block}.topbar small{color:#a5b4fc;font-size:.72rem}
@@ -272,6 +272,7 @@ select:focus{outline:2px solid #c7d2fe;border-color:var(--pri)}
   .tabbar .on{color:var(--pri)}.tabbar .on svg{background:var(--pri-soft)}
   .tabbar i{position:absolute;top:0;left:calc(50% + 6px);background:#f43f5e;color:#fff;font:700 .6rem/1 var(--font);padding:3px 5px;border-radius:9px;font-style:normal}
   body.running .tabbar{display:none}
+  body.running .topbar{position:static}
   /* Contenu */
   main{padding:16px 14px calc(96px + env(safe-area-inset-bottom));max-width:none}
   body.running main{padding-bottom:calc(16px + env(safe-area-inset-bottom))}

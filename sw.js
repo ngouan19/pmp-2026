@@ -1,7 +1,7 @@
 /* Service worker : la plateforme reste utilisable hors connexion.
    Stratégie « réseau d'abord » : la dernière version en ligne est toujours servie,
    le cache ne sert qu'en l'absence de réseau. */
-const CACHE = "pmp2026-v1";
+const CACHE = "pmp2026-v3";
 const FILES = ["./", "index.html", "manifest.json", "assets/app.css", "assets/app.js", "assets/icon.svg", "assets/icon-192.png",
   "data/eco.js", "data/cours-1.js", "data/cours-2.js", "data/cours-3.js",
   "data/qcm-A1.js", "data/qcm-A2.js", "data/qcm-A3.js", "data/qcm-A4.js",
