@@ -20,6 +20,13 @@ Plateforme de révision pour l'examen PMP® au format **ECO de juillet 2026** et
 
 Aucune installation : ouvre le site en ligne, ou le fichier `index.html` en local (la plateforme fonctionne aussi hors connexion).
 
+### Sur téléphone
+
+Le site est adapté au mobile : onglets en bas d'écran, menu « Plus » et boutons de réponse à portée de pouce. On peut aussi l'installer comme une application, qui fonctionne ensuite hors connexion :
+
+- **Android (Chrome)** : menu ⋮ → *Ajouter à l'écran d'accueil* (ou *Installer l'application*).
+- **iPhone (Safari)** : bouton Partager → *Sur l'écran d'accueil*.
+
 La progression est enregistrée dans le navigateur. Pour passer d'un appareil à un autre, utilise **Exporter** puis **Importer** depuis le tableau de bord.
 
 ## Structure

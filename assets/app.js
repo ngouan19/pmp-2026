@@ -84,7 +84,8 @@
     spark: "M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z",
     chart: "M4 20V10M10 20V4M16 20v-7M22 20H2",
     trophy: "M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0zM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4",
-    play: "M7 4v16l13-8z"
+    play: "M7 4v16l13-8z",
+    menu: "M4 6h16M4 12h16M4 18h16"
   };
   const ico = k => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="${P[k]}"/></svg>`;
   const NAV = [
@@ -96,13 +97,23 @@
     document.getElementById("nav").innerHTML = NAV.map(([id, t, i]) => id === "t" ? `<div class="navt">${t}</div>` : `<a href="#/${id}" class="${cur === id ? "on" : ""}">${ico(i)}${t}${id === "erreurs" && Object.keys(S.erreurs).length ? `<b class="pill">${Object.keys(S.erreurs).length}</b>` : ""}</a>`).join("");
     const jr = joursRestants(), done = Math.min(26, Math.max(0, 26 - jr));
     document.getElementById("countdown").innerHTML = `<b>J-${jr}</b><small>avant l'examen · lundi 25 janvier 2027</small><div class="cdbar"><div style="width:${pct(done, 26)}%"></div></div>`;
+    document.getElementById("tjr").textContent = `J-${jr}`;
+    const nErr = Object.keys(S.erreurs).length;
+    document.getElementById("tabbar").innerHTML = TABS.map(([id, t, i]) => `<a href="#/${id}" class="${cur === id ? "on" : ""}">${ico(i)}<span>${t}</span></a>`).join("")
+      + `<button id="more" class="${TABS.some(x => x[0] === cur) ? "" : "on"}">${ico("menu")}<span>Plus</span>${nErr ? `<i>${nErr > 99 ? "99+" : nErr}</i>` : ""}</button>`;
+    document.getElementById("more").onclick = () => document.body.classList.add("drawer");
+    document.body.classList.remove("drawer");
   }
+  const TABS = [["dashboard", "Accueil", "home"], ["plan", "Plan", "cal"], ["cours", "Cours", "book"], ["train", "S'entraîner", "target"]];
+  document.getElementById("scrim").onclick = document.getElementById("nav").onclick = () => document.body.classList.remove("drawer");
+  if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
   let timerH = null;
   function route() {
     clearInterval(timerH);
     const h = location.hash.replace(/^#\/?/, "").split("/");
     const page = h[0] || "dashboard";
     renderNav(page === "lecon" ? "cours" : page === "run" ? (S.session && S.session.mode === "sim" ? "examens" : "train") : page);
+    document.body.classList.toggle("running", page === "run");
     window.scrollTo(0, 0);
     ({ dashboard, plan: pagePlan, cours: pageCours, lecon: () => pageLecon(h[1], h[2]), examens: pageExamens, train: pageTrain,
        run: pageRun, resultat: () => pageResultat(+h[1]), erreurs: pageErreurs, flash: pageFlash, prompts: pagePrompts }[page] || dashboard)();
